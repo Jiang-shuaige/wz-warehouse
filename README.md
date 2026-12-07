@@ -12,6 +12,15 @@
   <img alt="License" src="https://img.shields.io/badge/License-MIT-blue" />
 </p>
 
+<p>
+  <a href="https://jiang-shuaige.github.io/wz-warehouse/">
+    <img alt="在线演示" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-GitHub%20Pages-2ea44f?logo=github&logoColor=white" />
+  </a>
+  <a href="https://github.com/Jiang-shuaige/wz-warehouse">
+    <img alt="GitHub" src="https://img.shields.io/badge/GitHub-wz--warehouse-181717?logo=github&logoColor=white" />
+  </a>
+</p>
+
 ## 界面预览
 
 ![工作台](docs/screenshots/dashboard.png)
@@ -22,6 +31,7 @@
 
 ![统计报表](docs/screenshots/reports.png)
 
+> **在线演示：** <https://jiang-shuaige.github.io/wz-warehouse/>  
 > 前端内置 Mock 数据，**无需数据库即可直接运行完整演示**。
 
 ---
@@ -210,7 +220,6 @@ npm run dev
 │   ├── sql/init.sql               # 数据库初始化脚本
 │   └── pom.xml
 ├── docs/screenshots/              # 界面截图
-├── .github/workflows/deploy-pages.yml
 └── README.md
 ```
 
@@ -223,19 +232,27 @@ npm run dev
 - **可视化设计**：图表采用校验通过的分类色板，统一文字、网格、圆角与提示交互，支持数据表视图与 CSV 导出，兼顾可读性与可访问性。
 - **配置安全**：数据库密码、JWT 密钥全部通过环境变量注入，仓库内不保留任何明文凭据。
 
-## 部署
+## 在线演示与部署
 
-仓库已包含 GitHub Pages 自动部署工作流。推送 `main` 分支后：
+前端已以 Mock 模式构建并发布到 `gh-pages` 分支，由 GitHub Pages 托管：
 
-1. 打开仓库 **Settings → Pages**；
-2. 将 **Source** 选择为 **GitHub Actions**；
-3. 等待 `Deploy web demo to GitHub Pages` 工作流完成，即可获得在线演示地址（前端以 Mock 模式运行）。
+**<https://jiang-shuaige.github.io/wz-warehouse/>**
+
+演示账号：`admin / admin123`（管理员）、`operator / oper123`（操作员）。
+
+更新线上版本：
+
+```bash
+cd wz-web
+npm run build
+# 将 wz-web/dist 内容更新到 gh-pages 分支后推送即可
+```
 
 ## 可扩展方向
 
 - Docker Compose 一键部署前端 + 后端 + MySQL；
 - Redis 缓存统计结果，提升报表查询性能；
-- 出库库存扣减改为乐观锁 / 原子 SQL，支持高并发场景；
+- 出库库存扣减进一步引入乐观锁版本号，支持更高并发场景；
 - 物资 Excel 批量导入导出、操作审计日志、消息通知。
 
 ## License

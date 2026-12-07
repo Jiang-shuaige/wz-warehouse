@@ -101,7 +101,7 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to, from, next) => {
-  document.title = to.meta.title || '物资库存储管理系统'
+  document.title = to.meta.title ? `${to.meta.title} · 物资库存储管理系统` : '物资库存储管理系统'
 
   const userStore = useUserStore()
   const token = localStorage.getItem('wz_token')
