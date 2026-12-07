@@ -1,0 +1,44 @@
+# ---------- 依赖 ----------
+node_modules/
+**/node_modules/
+
+# ---------- 构建产物 ----------
+dist/
+**/dist/
+dist-ssr/
+target/
+**/target/
+*.class
+
+# ---------- 日志 ----------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---------- 本地配置与密钥 ----------
+.claude/
+.github/modernize/
+*.local
+.env.local
+application-local.yml
+
+# ---------- 课程交付物 / 大体积二进制文件（保留在本地，不推送） ----------
+Lesson*.pdf
+*.docx
+*.zip
+2024337621229_*/
+《Web应用开发项目实践》任务书.doc
+
+# ---------- 仓库根目录的文档生成工具（非项目代码） ----------
+/package.json
+/package-lock.json

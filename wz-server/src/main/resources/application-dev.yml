@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    # 数据库地址默认指向本地 wz_warehouse，账号密码请使用环境变量：
+    #   DB_USERNAME / DB_PASSWORD
+    url: ${DB_URL:jdbc:mysql://localhost:3306/wz_warehouse?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+logging:
+  level:
+    com.wz: debug
